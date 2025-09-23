@@ -1,0 +1,29 @@
+# Версия синтаксиса docker-compose
+version: '3.8'
+
+# Здесь мы описываем наши сервисы (контейнеры)
+services:
+  # Название нашего сервиса с базой данных
+  postgres:
+    # Используем официальный образ PostgreSQL версии 15
+    image: postgres:15
+    # Название контейнера для удобства
+    container_name: neurocard_db
+    # Переменные окружения для настройки PostgreSQL
+    environment:
+      POSTGRES_USER: neurocarduser        # Имя пользователя БД
+      POSTGRES_PASSWORD: xI0yvoOjFPEhSwpVXwbEQnh01yWo5  # Пароль пользователя БД
+      POSTGRES_DB: neurocard_db    # Название базы данных, которая будет создана
+    # Проброс портов: порт 5432 внутри контейнера будет доступен
+    # на порту 5432 вашего компьютера (localhost)
+    ports:
+      - "5432:5432"
+    # Хранение данных: чтобы при перезапуске контейнера данные не терялись
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # Политика перезапуска: всегда перезапускать контейнер, если он остановился
+    restart: always
+
+# Описываем том для хранения данных
+volumes:
+  postgres_data:
